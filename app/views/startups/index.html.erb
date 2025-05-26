@@ -1,0 +1,58 @@
+<main class="py-8 px-4 flex-grow">
+  <div class="container mx-auto px-4">
+    <h1 class="text-3xl font-bold text-center mb-8 text-purple-600">Наши Стартапы</h1>
+
+    <!-- Кнопка создания стартапа -->
+    <div class="flex justify-end mb-6">
+      <%= link_to "Создать стартап", new_startup_path, class: "bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg shadow text-sm font-semibold" %>
+    </div>
+
+    <!-- Карточки стартапов -->
+    <% if @startups.any? %>
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+        <% @startups.each do |startup| %>
+          <div class="bg-white rounded-xl shadow-md p-6 border border-gray-200 hover:shadow-lg transition">
+            <h2 class="text-xl font-bold text-indigo-600 mb-2"><%= startup.name %></h2>
+            <p class="text-gray-600 mb-3"><%= truncate(startup.description, length: 90) %></p>
+
+            <div class="text-sm text-gray-700 mb-2">
+              Цель: <%= number_with_delimiter(startup.target_amount) %> ₸
+            </div>
+            <div class="text-sm text-gray-700 mb-4">
+              Собрано: <%= number_with_delimiter(startup.collected_amount) %> ₸
+            </div>
+
+            <!-- Прогресс-бар -->
+            <div class="w-full bg-gray-200 rounded-full h-3 mb-4 overflow-hidden">
+              <% percent = [(startup.collected_amount.to_f / startup.target_amount * 100).round, 100].min %>
+              <div class="bg-green-500 h-3" style="width: <%= percent %>%"></div>
+            </div>
+
+            <%= link_to "Подробнее", startup_path(startup), class: "block text-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-2 rounded" %>
+          </div>
+        <% end %>
+      </div>
+    <% else %>
+      <p class="text-center text-gray-500">Пока нет стартапов для отображения.</p>
+    <% end %>
+
+    <!-- Блок "О нас" -->
+    <section id="about" class="bg-white p-6 rounded-lg shadow mt-16">
+      <h2 class="text-2xl font-bold mb-4">О нас</h2>
+      <p class="text-gray-700 leading-relaxed">
+        Добрые Стартапы — это платформа, где вы можете поддержать перспективные идеи и сделать вклад в будущее.
+        Мы верим, что каждый проект заслуживает шанса, и хотим помочь стартапам найти своих инвесторов.
+      </p>
+    </section>
+
+    <!-- Блок "Контакты" -->
+    <section id="contact" class="bg-white p-6 rounded-lg shadow mt-16 mb-10">
+      <h2 class="text-2xl font-bold mb-4">Контакты</h2>
+      <ul class="list-disc list-inside text-gray-700">
+        <li>Email: support@dobrye-startupy.kz</li>
+        <li>Телефон: +7 (777) 123-45-67</li>
+        <li>Адрес: г. Алматы, ул. Стартапов, 10</li>
+      </ul>
+    </section>
+  </div>
+</main>

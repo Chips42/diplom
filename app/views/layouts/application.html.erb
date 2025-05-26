@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <title><%= content_for?(:title) ? yield(:title) : "Dobrye Startupy" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+<% if Rails.application.routes.url_helpers.respond_to?(:pwa_manifest_path) %>
+  <%= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
+<% end %>
+
+<link rel="icon" href="/icon.png" type="image/png">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+
+
+    <!-- Только Tailwind -->
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <%= stylesheet_link_tag "application", media: "all", "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-100 min-h-screen text-gray-800 font-sans flex flex-col">
+    
+    <!-- Навигация -->
+    <nav class="bg-gray-800 text-white p-4 shadow-lg flex justify-between items-center">
+      <div class="text-2xl font-bold">Добрые Стартапы</div>
+      <div class="space-x-4">
+        <%= link_to "Главная", root_path, class: "hover:text-yellow-400 transition" %>
+        <%= link_to "Стартапы", startups_path, class: "hover:text-yellow-400 transition" %>
+        <%= link_to "О нас", about_path, class: "hover:text-yellow-400 transition" %>
+        <%= link_to "Контакты", contact_path, class: "hover:text-yellow-400 transition" %>
+
+      </div>
+    </nav>
+
+    <!-- Контент -->
+    <main class="py-8 px-4 flex-grow">
+      <div class="container mx-auto px-4">
+        <%= yield %>
+      </div>
+    </main>
+
+    <!-- Футер -->
+    <footer class="bg-gray-800 text-center text-sm text-gray-300 p-4 mt-auto">
+      &copy; 2025 Добрые Стартапы. Все права защищены.
+    </footer>
+
+  </body>
+</html>
